@@ -1018,7 +1018,8 @@ INSERT INTO "topics" VALUES('67:25-30',67,25,1,30,NULL,'استعجال الوع�
 INSERT INTO "topics" VALUES('68:1-7',68,1,1,7,NULL,'القسم بالقلم وتزكية خلق النبي العظيم','proposed',0);
 INSERT INTO "topics" VALUES('68:8-16',68,8,1,16,NULL,'النهي عن طاعة المكذبين وصفات الحلّاف المهين','proposed',0);
 INSERT INTO "topics" VALUES('68:17-33',68,17,1,33,NULL,'قصة أصحاب الجنة','proposed',0);
-INSERT INTO "topics" VALUES('68:34-43',68,34,1,43,NULL,'جزاء المتقين وإبطال التسوية بين المسلمين والمجرمين','proposed',0);
+INSERT INTO "topics" VALUES('68:34-41',68,34,1,41,NULL,'جزاء المتقين وإبطال التسوية بين المسلمين والمجرمين','proposed',0);
+INSERT INTO "topics" VALUES('68:42-43',68,42,1,43,NULL,'يوم يكشف عن ساق وعجز المجرمين عن السجود','proposed',0);
 INSERT INTO "topics" VALUES('68:44-47',68,44,1,47,NULL,'استدراج المكذبين والإملاء لهم','proposed',0);
 INSERT INTO "topics" VALUES('68:48-52',68,48,1,52,NULL,'الأمر بالصبر وذكر صاحب الحوت','proposed',0);
 INSERT INTO "topics" VALUES('69:1-8',69,1,1,8,NULL,'الحاقة وإهلاك ثمود وعاد','proposed',0);

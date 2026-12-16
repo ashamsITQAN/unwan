@@ -1,6 +1,6 @@
 {
  "name": "العنوان لموضوعات القرآن",
- "version": "1.1.0",
+ "version": "1.2.0",
  "date": "2026-12-16",
  "note": "العناوين المعلَّمة «proposed» مقترحة آليًّا وتنتظر المراجعة العلمية، فلا تُعرض على أنها عناوين معتمدة.",
  "fields": {
@@ -18,13 +18,13 @@
   "skipped": "صفوف في الملف الأصلي لم تُستعمل، وسبب ذلك"
  },
  "counts": {
-  "topics": 962,
+  "topics": 963,
   "parts": 196,
   "split_topics": 51,
-  "finest": 1107,
+  "finest": 1108,
   "mid_ayah_starts": 15,
   "original_titles": 9,
-  "proposed_titles": 1149
+  "proposed_titles": 1150
  },
  "topics": [
   {
@@ -10687,13 +10687,23 @@
    "status": "proposed"
   },
   {
-   "id": "68:34-43",
+   "id": "68:34-41",
    "surah": 68,
    "from": 34,
    "from_word": 1,
-   "to": 43,
+   "to": 41,
    "to_word": null,
    "title": "جزاء المتقين وإبطال التسوية بين المسلمين والمجرمين",
+   "status": "proposed"
+  },
+  {
+   "id": "68:42-43",
+   "surah": 68,
+   "from": 42,
+   "from_word": 1,
+   "to": 43,
+   "to_word": null,
+   "title": "يوم يكشف عن ساق وعجز المجرمين عن السجود",
    "status": "proposed"
   },
   {

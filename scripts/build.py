@@ -4,6 +4,7 @@ Python 3, standard library only.   Usage: python -I scripts/build.py <version> <
 source/topics.csv               the thematic division: sura, aya (first ayah), end (last ayah), text, TITLE
 source/topic-titles.csv         a title for each division: sura, aya, end, title, source («الملف الأصلي» or «مقترح»)
 source/topic-subdivisions.csv   the long topics split in parts: sura, aya, end, title, parent_aya, parent_end, parent_title, page_from, page_to
+source/topic-splits.csv         the author's added starts: the topic holding ayah `aya` is cut there (title, before_title)
 source/word-boundaries.csv      the author's corrections: the topic that holds ayah `aya` starts at word `word` of it (not at the ayah's start),
                                 and the topic before it ends at the word before
 
@@ -45,6 +46,15 @@ for r in rd("topics.csv"):
     topics.append(t)
 assert not parts, f"parts whose parent topic is not in topics.csv: {list(parts)}"
 topics.sort(key=lambda t: (t["surah"], t["from"]))
+# The author's added starts (source/topic-splits.csv): the topic holding ayah `aya` is cut there, each side with its own title.
+for r in rd("topic-splits.csv"):
+    s_, a_ = int(r["sura"]), int(r["aya"])
+    i = next(i for i, t in enumerate(topics) if t["surah"] == s_ and t["from"] < a_ <= t["to"])
+    t = topics[i]
+    assert "parts" not in t, f"cannot split {s_}:{a_}"
+    new = {**t, "from": a_, "title": r["title"].strip(), "status": "proposed"}
+    t["to"], t["title"] = a_ - 1, r["before_title"].strip()
+    topics.insert(i + 1, new)
 for x, y in zip(topics, topics[1:]):
     assert x["surah"] != y["surah"] or y["from"] > x["to"], f'overlap {x["id"]} / {y["id"]}'
 # Word-level starts: the topic holding (s, a) starts at word w; the topic before it now runs to (a, w - 1).
