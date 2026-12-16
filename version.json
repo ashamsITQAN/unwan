@@ -9,24 +9,24 @@
  "proposed_titles": 1150,
  "files": {
   "unwan.json": {
-   "sha256": "cfdb7532fea738b414058e0a04e75350cb79aa034bb58556859b553b7fec838c",
-   "bytes": 219396
+   "sha256": "c7848df3bee48013b7645b53cb17c4fc93db8951e8b7724df97a52d467e49f7e",
+   "bytes": 219163
   },
   "unwan-compact.json": {
-   "sha256": "ae456156fbbff1112899222e980a5177eda75f170907a3a63bfdcd29dab8747a",
-   "bytes": 84423
+   "sha256": "39e5bed9d659ad27082e551c31372ee2376e8dc9c9391a0d0786ce6d27700ae9",
+   "bytes": 84190
   },
   "unwan.csv": {
-   "sha256": "24e4999e398151787dbc1e22e5f1ea5f8a982852d54fb36521ab7e9880bb55e8",
-   "bytes": 114673
+   "sha256": "0824c86a82f62747c1cb6c451920c533967ac47288d792cba0fe4ca3799fde41",
+   "bytes": 114440
   },
   "unwan.sqlite": {
-   "sha256": "cc46c67da0538d144615af5678476bf23b8751d4426d126700e763e389e180ba",
+   "sha256": "8969004ab182da3068649663c6886ff99d854ac113dba0da9492b589b9f7aedf",
    "bytes": 180224
   },
   "unwan.sql": {
-   "sha256": "5a60eae06237aeadb0b943e2d92f08685e61db5848a0737b2b5fa86cf9cd55b6",
-   "bytes": 153986
+   "sha256": "0825e77c828db0a5af8f64594c729a22487a77263790f140d5872f9e426ff466",
+   "bytes": 153753
   }
  }
 }

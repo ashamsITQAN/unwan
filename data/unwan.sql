@@ -236,7 +236,7 @@ INSERT INTO "topics" VALUES('2:189-189',2,189,189,'الأهلة مواقيت ل�
 INSERT INTO "topics" VALUES('2:190-194',2,190,194,'أحكام القتال في سبيل الله','proposed',0);
 INSERT INTO "topics" VALUES('2:195-195',2,195,195,'الإنفاق في سبيل الله والنهي عن التهلكة','proposed',0);
 INSERT INTO "topics" VALUES('2:196-199',2,196,199,'أحكام الحج والعمرة','proposed',0);
-INSERT INTO "topics" VALUES('2:200-202',2,200,202,'أصناف الناس في الدعاء','proposed',0);
+INSERT INTO "topics" VALUES('2:200-202',2,200,202,'ذكر الله بعد المناسك وأصناف الناس في الدعاء','proposed',0);
 INSERT INTO "topics" VALUES('2:203-203',2,203,203,'ذكر الله في أيام التشريق','proposed',0);
 INSERT INTO "topics" VALUES('2:204-207',2,204,207,'صنفان من الناس: المفسد المجادل وباذل نفسه لله','proposed',0);
 INSERT INTO "topics" VALUES('2:208-210',2,208,210,'الدخول في الإسلام كافة والتحذير من الزلل','proposed',0);
@@ -427,8 +427,8 @@ INSERT INTO "topics" VALUES('10:75-92',10,75,92,'قصة موسى وهارون م
 INSERT INTO "topics" VALUES('10:93-100',10,93,100,'تبوئة بني إسرائيل وإيمان قوم يونس ومشيئة الله في الهداية','proposed',0);
 INSERT INTO "topics" VALUES('10:101-109',10,101,109,'الدعوة إلى النظر وإخلاص الدين لله واتباع الوحي','proposed',0);
 INSERT INTO "topics" VALUES('11:1-4',11,1,4,'إحكام الكتاب والدعوة إلى عبادة الله والاستغفار','proposed',0);
-INSERT INTO "topics" VALUES('11:5-6',11,5,6,'علم الله بالسرائر وتكفله بالأرزاق وخلق السماوات والأرض للابتلاء','proposed',0);
-INSERT INTO "topics" VALUES('11:7-11',11,7,11,'إنكار الكافرين البعث واستعجالهم العذاب وطبع الإنسان عند النعمة والضر','proposed',0);
+INSERT INTO "topics" VALUES('11:5-6',11,5,6,'علم الله بالسرائر وتكفله بالأرزاق','proposed',0);
+INSERT INTO "topics" VALUES('11:7-11',11,7,11,'خلق السماوات والأرض للابتلاء وطبع الإنسان عند النعمة والضر','proposed',0);
 INSERT INTO "topics" VALUES('11:12-14',11,12,14,'تثبيت النبي وتحدي المشركين بالقرآن','proposed',0);
 INSERT INTO "topics" VALUES('11:15-24',11,15,24,'مريدو الدنيا ومثل فريقي المؤمنين والكافرين','proposed',0);
 INSERT INTO "topics" VALUES('11:25-49',11,25,49,'قصة نوح مع قومه والطوفان','proposed',1);
@@ -527,8 +527,8 @@ INSERT INTO "topics" VALUES('17:110-111',17,110,111,'دعاء الله بأسم�
 INSERT INTO "topics" VALUES('18:1-8',18,1,8,'حمد الله على إنزال الكتاب وإنذار من نسب له الولد','proposed',0);
 INSERT INTO "topics" VALUES('18:9-22',18,9,22,'قصة أصحاب الكهف','proposed',1);
 INSERT INTO "topics" VALUES('18:23-26',18,23,26,'تعليق الأمور بمشيئة الله ومدة لبث أهل الكهف','proposed',0);
-INSERT INTO "topics" VALUES('18:27-28',18,27,28,'تلاوة الكتاب والصبر مع الذين يدعون ربهم والحق من الله','proposed',0);
-INSERT INTO "topics" VALUES('18:29-31',18,29,31,'جزاء الظالمين والمؤمنين','proposed',0);
+INSERT INTO "topics" VALUES('18:27-28',18,27,28,'تلاوة الكتاب والصبر مع الذين يدعون ربهم','proposed',0);
+INSERT INTO "topics" VALUES('18:29-31',18,29,31,'الحق من الله وجزاء الظالمين والمؤمنين','proposed',0);
 INSERT INTO "topics" VALUES('18:32-44',18,32,44,'قصة صاحب الجنتين','proposed',0);
 INSERT INTO "topics" VALUES('18:45-46',18,45,46,'مثل الحياة الدنيا والباقيات الصالحات','proposed',0);
 INSERT INTO "topics" VALUES('18:47-49',18,47,49,'مشاهد الحشر وعرض الكتاب','proposed',0);
@@ -538,8 +538,8 @@ INSERT INTO "topics" VALUES('18:60-82',18,60,82,'قصة موسى مع الخضر
 INSERT INTO "topics" VALUES('18:83-97',18,83,97,'قصة ذي القرنين','proposed',0);
 INSERT INTO "topics" VALUES('18:98-110',18,98,110,'وعد الله الحق والأخسرون أعمالًا وجزاء المؤمنين','proposed',0);
 INSERT INTO "topics" VALUES('19:2-15',19,2,15,'قصة زكريا ويحيى','proposed',0);
-INSERT INTO "topics" VALUES('19:16-36',19,16,36,'قصة مريم وولادة عيسى واختلاف الأحزاب فيه','proposed',0);
-INSERT INTO "topics" VALUES('19:37-40',19,37,40,'وعيد الكافرين ويوم الحسرة','proposed',0);
+INSERT INTO "topics" VALUES('19:16-36',19,16,36,'قصة مريم وولادة عيسى','proposed',0);
+INSERT INTO "topics" VALUES('19:37-40',19,37,40,'اختلاف الأحزاب في عيسى ويوم الحسرة','proposed',0);
 INSERT INTO "topics" VALUES('19:41-50',19,41,50,'قصة إبراهيم مع أبيه','proposed',0);
 INSERT INTO "topics" VALUES('19:51-53',19,51,53,'ذكر موسى وهارون','proposed',0);
 INSERT INTO "topics" VALUES('19:54-57',19,54,57,'ذكر إسماعيل وإدريس','proposed',0);
@@ -559,8 +559,8 @@ INSERT INTO "topics" VALUES('20:83-98',20,83,98,'فتنة السامري وعب�
 INSERT INTO "topics" VALUES('20:99-104',20,99,104,'القرآن ذكر وحال المعرضين عنه يوم القيامة','proposed',0);
 INSERT INTO "topics" VALUES('20:105-112',20,105,112,'نسف الجبال وأهوال القيامة','proposed',0);
 INSERT INTO "topics" VALUES('20:113-114',20,113,114,'إنزال القرآن عربيًّا والأمر بطلب زيادة العلم','proposed',0);
-INSERT INTO "topics" VALUES('20:115-122',20,115,122,'قصة آدم ووسوسة الشيطان له وهبوطه إلى الأرض','proposed',0);
-INSERT INTO "topics" VALUES('20:123-127',20,123,127,'عاقبة متبع الهدى والمعرض عن ذكر الله','proposed',0);
+INSERT INTO "topics" VALUES('20:115-122',20,115,122,'قصة آدم ووسوسة الشيطان له','proposed',0);
+INSERT INTO "topics" VALUES('20:123-127',20,123,127,'الهبوط إلى الأرض وعاقبة المعرض عن ذكر الله','proposed',0);
 INSERT INTO "topics" VALUES('20:128-132',20,128,132,'الاعتبار بهلاك القرون والأمر بالصبر والتسبيح والصلاة','proposed',0);
 INSERT INTO "topics" VALUES('20:133-135',20,133,135,'اقتراح المشركين الآيات وتربص العاقبة','proposed',0);
 INSERT INTO "topics" VALUES('21:1-6',21,1,6,'اقتراب الحساب وغفلة الناس وطعنهم في الرسول','proposed',0);
@@ -598,8 +598,8 @@ INSERT INTO "topics" VALUES('22:18-18',22,18,18,'سجود الكائنات لل�
 INSERT INTO "topics" VALUES('22:19-22',22,19,22,'خصمان اختصموا في ربهم وعذاب الكافرين','proposed',0);
 INSERT INTO "topics" VALUES('22:23-24',22,23,24,'نعيم المؤمنين في الجنة','proposed',0);
 INSERT INTO "topics" VALUES('22:25-25',22,25,25,'وعيد من يصد عن المسجد الحرام','proposed',0);
-INSERT INTO "topics" VALUES('22:26-33',22,26,33,'بناء البيت والأذان بالحج وتعظيم شعائر الله والمنسك لكل أمة','proposed',0);
-INSERT INTO "topics" VALUES('22:34-37',22,34,37,'صفات المخبتين والبدن من شعائر الله','proposed',0);
+INSERT INTO "topics" VALUES('22:26-33',22,26,33,'بناء البيت والأذان بالحج وتعظيم شعائر الله','proposed',0);
+INSERT INTO "topics" VALUES('22:34-37',22,34,37,'المناسك والهدي وصفات المخبتين','proposed',0);
 INSERT INTO "topics" VALUES('22:38-41',22,38,41,'دفاع الله عن المؤمنين والإذن بالقتال وصفات الممكَّنين','proposed',0);
 INSERT INTO "topics" VALUES('22:42-46',22,42,46,'تكذيب الأمم لرسلها وإهلاكها والاعتبار بآثارها','proposed',0);
 INSERT INTO "topics" VALUES('22:47-48',22,47,48,'استعجال العذاب وإمهال القرى','proposed',0);
@@ -767,8 +767,8 @@ INSERT INTO "topics" VALUES('35:15-17',35,15,17,'فقر الناس إلى الل
 INSERT INTO "topics" VALUES('35:18-26',35,18,26,'لا تزر وازرة وزر أخرى وتفاوت المؤمن والكافر','proposed',0);
 INSERT INTO "topics" VALUES('35:27-27',35,27,27,'اختلاف ألوان الثمرات والجبال','proposed',0);
 INSERT INTO "topics" VALUES('35:28-30',35,28,30,'خشية العلماء وتجارة التالين لكتاب الله','proposed',0);
-INSERT INTO "topics" VALUES('35:31-31',35,31,31,'القرآن حق مصدق لما قبله وورثة الكتاب وأصنافهم','proposed',0);
-INSERT INTO "topics" VALUES('35:32-35',35,32,35,'الفضل الكبير: نعيم أهل الجنة','proposed',0);
+INSERT INTO "topics" VALUES('35:31-31',35,31,31,'القرآن حق مصدق لما قبله','proposed',0);
+INSERT INTO "topics" VALUES('35:32-35',35,32,35,'ورثة الكتاب وأصنافهم ونعيم الجنة','proposed',0);
 INSERT INTO "topics" VALUES('35:36-37',35,36,37,'عذاب الكافرين في جهنم','proposed',0);
 INSERT INTO "topics" VALUES('35:38-40',35,38,40,'علم الله بالغيب واستخلاف الناس وعجز الشركاء','proposed',0);
 INSERT INTO "topics" VALUES('35:41-41',35,41,41,'إمساك الله السماوات والأرض','proposed',0);
@@ -800,8 +800,8 @@ INSERT INTO "topics" VALUES('37:139-148',37,139,148,'يونس عليه السل�
 INSERT INTO "topics" VALUES('37:149-163',37,149,163,'إبطال نسبة البنات لله وادعاء النسب بينه وبين الجِنّة','proposed',0);
 INSERT INTO "topics" VALUES('37:164-170',37,164,170,'مقام الملائكة وتعلل المشركين','proposed',0);
 INSERT INTO "topics" VALUES('37:171-182',37,171,182,'وعد الله بنصر المرسلين وخاتمة السورة','proposed',0);
-INSERT INTO "topics" VALUES('38:1-7',38,1,7,'القسم بالقرآن وتعجب الكافرين من الرسول والتوحيد واعتراضهم على اختياره','proposed',0);
-INSERT INTO "topics" VALUES('38:8-11',38,8,11,'شك المشركين في الذكر وأنهم لا يملكون خزائن الرحمة','proposed',0);
+INSERT INTO "topics" VALUES('38:1-7',38,1,7,'القسم بالقرآن وتعجب الكافرين من الرسول والتوحيد','proposed',0);
+INSERT INTO "topics" VALUES('38:8-11',38,8,11,'الرد على اعتراض المشركين على اختيار الرسول','proposed',0);
 INSERT INTO "topics" VALUES('38:12-15',38,12,15,'تكذيب الأمم السابقة وعاقبتها','proposed',0);
 INSERT INTO "topics" VALUES('38:16-16',38,16,16,'استعجال الكافرين نصيبهم من العذاب','proposed',0);
 INSERT INTO "topics" VALUES('38:17-26',38,17,26,'قصة داود ونبأ الخصمين','proposed',0);
@@ -879,8 +879,8 @@ INSERT INTO "topics" VALUES('43:26-28',43,26,28,'براءة إبراهيم من 
 INSERT INTO "topics" VALUES('43:29-35',43,29,35,'اعتراض المشركين على الرسول وحقارة الدنيا','proposed',0);
 INSERT INTO "topics" VALUES('43:36-45',43,36,45,'قرين المعرض عن ذكر الرحمن والتمسك بالوحي','proposed',0);
 INSERT INTO "topics" VALUES('43:46-56',43,46,56,'موسى وفرعون واستخفافه قومه','proposed',0);
-INSERT INTO "topics" VALUES('43:57-64',43,57,64,'عيسى عليه السلام عبد الله ورسوله واختلاف الأحزاب فيه','proposed',0);
-INSERT INTO "topics" VALUES('43:65-73',43,65,73,'وعيد الظالمين ونعيم المتقين في الجنة','proposed',0);
+INSERT INTO "topics" VALUES('43:57-64',43,57,64,'عيسى عليه السلام عبد الله ورسوله','proposed',0);
+INSERT INTO "topics" VALUES('43:65-73',43,65,73,'اختلاف الأحزاب ونعيم المتقين في الجنة','proposed',0);
 INSERT INTO "topics" VALUES('43:74-78',43,74,78,'عذاب المجرمين في جهنم','proposed',0);
 INSERT INTO "topics" VALUES('43:79-80',43,79,80,'علم الله بسرهم ونجواهم','proposed',0);
 INSERT INTO "topics" VALUES('43:81-89',43,81,89,'تنزيه الله عن الولد وتفرده بالألوهية','proposed',0);
