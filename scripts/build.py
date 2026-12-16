@@ -4,6 +4,8 @@ Python 3, standard library only.   Usage: python -I scripts/build.py <version> <
 source/topics.csv               the thematic division: sura, aya (first ayah), end (last ayah), text, TITLE
 source/topic-titles.csv         a title for each division: sura, aya, end, title, source («الملف الأصلي» or «مقترح»)
 source/topic-subdivisions.csv   the long topics split in parts: sura, aya, end, title, parent_aya, parent_end, parent_title, page_from, page_to
+source/word-boundaries.csv      the author's corrections: the topic that holds ayah `aya` starts at word `word` of it (not at the ayah's start),
+                                and the topic before it ends at the word before
 
 Nothing in source/ is corrected here. A row that cannot be used is left out and listed in data/unwan.json under "skipped",
 and ayat no topic covers are listed under "uncovered" (see DATA-ISSUES.md)."""
@@ -29,19 +31,32 @@ for k, v in parts.items():
     v.sort(key=lambda x: x["from"])
     assert [a for x in v for a in range(x["from"], x["to"] + 1)] == list(range(k[1], k[2] + 1)), f"parts do not cover {k}"
 
+for ps in parts.values():
+    for p in ps: p["from_word"], p["to_word"] = 1, None
+
 topics, skipped = [], []
 for r in rd("topics.csv"):
     s, a, e = int(r["sura"]), int(r["aya"]), int(r["end"])
     if e < a or e > AYAHS[s - 1]: skipped.append({"surah": s, "from": a, "to": e, "why": "end before start" if e < a else "past the surah"}); continue
     own = (r.get("TITLE") or "").strip()
     title, status = (own, "original") if own else titles.get((s, a, e), ("", "untitled"))
-    t = {"id": f"{s}:{a}-{e}", "surah": s, "from": a, "to": e, "title": title, "status": status}
+    t = {"id": f"{s}:{a}-{e}", "surah": s, "from": a, "from_word": 1, "to": e, "to_word": None, "title": title, "status": status}
     if (s, a, e) in parts: t["parts"] = parts.pop((s, a, e))
     topics.append(t)
 assert not parts, f"parts whose parent topic is not in topics.csv: {list(parts)}"
 topics.sort(key=lambda t: (t["surah"], t["from"]))
 for x, y in zip(topics, topics[1:]):
     assert x["surah"] != y["surah"] or y["from"] > x["to"], f'overlap {x["id"]} / {y["id"]}'
+# Word-level starts: the topic holding (s, a) starts at word w; the topic before it now runs to (a, w - 1).
+for r in rd("word-boundaries.csv"):
+    s, a, w = int(r["sura"]), int(r["aya"]), int(r["word"])
+    i = next(i for i, t in enumerate(topics) if t["surah"] == s and t["from"] <= a <= t["to"])
+    t, prev = topics[i], topics[i - 1]
+    assert t["from"] == a and w > 1 and prev["surah"] == s and prev["to"] == a - 1 and "parts" not in t and "parts" not in prev, f"cannot apply {s}:{a}:{w}"
+    t["from_word"], t["starts_with"] = w, r["starts_with"].strip()
+    prev["to"], prev["to_word"] = a, w - 1
+for t in topics:   # the id shows a word only where the topic starts or ends inside an ayah: 2:196-200:10, 2:200:11-202
+    t["id"] = f'{t["surah"]}:{t["from"]}' + (f':{t["from_word"]}' if t["from_word"] > 1 else "") + f'-{t["to"]}' + (f':{t["to_word"]}' if t["to_word"] else "")
 covered = {(t["surah"], a) for t in topics for a in range(t["from"], t["to"] + 1)}
 uncovered = {str(s): [a for a in range(1, AYAHS[s - 1] + 1) if (s, a) not in covered] for s in range(1, 115)}
 uncovered = {k: v for k, v in uncovered.items() if v}
@@ -51,8 +66,11 @@ NOTE = "العناوين المعلَّمة «proposed» مقترحة آليًّ
 full = {
     "name": "العنوان لموضوعات القرآن", "version": VER, "date": DATE, "note": NOTE,
     "fields": {
-        "id": "سورة:أول آية-آخر آية",
+        "id": "سورة:أول آية-آخر آية، وتُذكر الكلمة إذا بدأ الموضوع أو انتهى داخل آية: 2:196-200:10 ثم 2:200:11-202",
         "surah": "رقم السورة", "from": "أول آية في الموضوع", "to": "آخر آية فيه (المدى شامل للطرفين)",
+        "from_word": "الكلمة التي يبدأ منها الموضوع في آيته الأولى (١ في الغالب). الكلمات بترقيم quran.com بلا علامات الوقف",
+        "to_word": "آخر كلمة من الموضوع في آيته الأخيرة، أو null إن انتهى بانتهاء الآية",
+        "starts_with": "أول كلمات الموضوع، إذا بدأ من وسط آية",
         "title": "عنوان الموضوع",
         "status": "original: عنوان من الملف الأصلي · proposed: عنوان مقترح آليًّا ينتظر المراجعة · untitled: بلا عنوان",
         "parts": "إن وُجدت: الموضوع الطويل مقسّمًا أجزاءً متتالية تغطي آياته كلها، ولكل جزء page_from وpage_to (صفحات مصحف المدينة ١٤٤١ التي يقع فيها)",
@@ -61,7 +79,7 @@ full = {
     },
     "counts": {
         "topics": len(topics), "parts": sum(len(t.get("parts", [])) for t in topics), "split_topics": sum(1 for t in topics if "parts" in t),
-        "finest": len(finest), "original_titles": sum(1 for t in topics if t["status"] == "original"),
+        "finest": len(finest), "mid_ayah_starts": sum(1 for t in topics if t["from_word"] > 1), "original_titles": sum(1 for t in topics if t["status"] == "original"),
         "proposed_titles": sum(1 for x in topics + [p for t in topics for p in t.get("parts", [])] if x["status"] == "proposed"),
     },
     "topics": topics, "uncovered": uncovered, "skipped": skipped,
@@ -69,23 +87,24 @@ full = {
 os.makedirs(D, exist_ok=True)
 json.dump(full, open(os.path.join(D, "unwan.json"), "w", encoding="utf8"), ensure_ascii=False, indent=1)
 
-# Compact: the finest level only, per surah, as [from, to, title, proposed (1) or not (0)]. This is what an app shows on a page.
+# Compact: the finest level only, per surah, as [from, to, title, proposed (1) or not (0), from_word, to_word (0 = to the ayah's end)].
 compact = {}
-for x in finest: compact.setdefault(str(x["surah"]), []).append([x["from"], x["to"], x["title"], 1 if x["status"] == "proposed" else 0])
+for x in finest: compact.setdefault(str(x["surah"]), []).append([x["from"], x["to"], x["title"], 1 if x["status"] == "proposed" else 0, x["from_word"], x["to_word"] or 0])
 json.dump(compact, open(os.path.join(D, "unwan-compact.json"), "w", encoding="utf8"), ensure_ascii=False, separators=(",", ":"))
 
 with open(os.path.join(D, "unwan.csv"), "w", encoding="utf-8-sig", newline="") as f:
     w = csv.writer(f)
-    w.writerow(["id", "surah", "from", "to", "level", "parent", "title", "status", "page_from", "page_to"])
+    w.writerow(["id", "surah", "from", "from_word", "to", "to_word", "level", "parent", "title", "status", "page_from", "page_to"])
     for t in topics:
-        w.writerow([t["id"], t["surah"], t["from"], t["to"], 1, "", t["title"], t["status"], "", ""])
-        for p in t.get("parts", []): w.writerow([p["id"], p["surah"], p["from"], p["to"], 2, t["id"], p["title"], p["status"], p["page_from"], p["page_to"]])
+        w.writerow([t["id"], t["surah"], t["from"], t["from_word"], t["to"], t["to_word"] or "", 1, "", t["title"], t["status"], "", ""])
+        for p in t.get("parts", []): w.writerow([p["id"], p["surah"], p["from"], 1, p["to"], "", 2, t["id"], p["title"], p["status"], p["page_from"], p["page_to"]])
 
 db = os.path.join(D, "unwan.sqlite")
 if os.path.exists(db): os.remove(db)
 c = sqlite3.connect(db)
 c.executescript('''
-CREATE TABLE topics (id TEXT PRIMARY KEY, surah INTEGER, from_ayah INTEGER, to_ayah INTEGER, title TEXT, status TEXT, has_parts INTEGER);
+CREATE TABLE topics (id TEXT PRIMARY KEY, surah INTEGER, from_ayah INTEGER, from_word INTEGER, to_ayah INTEGER, to_word INTEGER,
+                     title TEXT, status TEXT, has_parts INTEGER);   -- to_word NULL: to the end of to_ayah
 CREATE TABLE parts (id TEXT PRIMARY KEY, topic TEXT REFERENCES topics(id), surah INTEGER, from_ayah INTEGER, to_ayah INTEGER,
                     title TEXT, status TEXT, page_from INTEGER, page_to INTEGER);
 CREATE TABLE uncovered (surah INTEGER, ayah INTEGER);    -- ayat no topic covers in the source
@@ -93,11 +112,11 @@ CREATE INDEX topics_surah ON topics(surah, from_ayah);
 CREATE INDEX parts_surah ON parts(surah, from_ayah);
 -- The finest level: a topic's parts where it has them, else the topic itself.
 CREATE VIEW finest AS
-  SELECT id, surah, from_ayah, to_ayah, title, status, id AS topic FROM topics WHERE has_parts = 0
-  UNION ALL SELECT id, surah, from_ayah, to_ayah, title, status, topic FROM parts;
+  SELECT id, surah, from_ayah, from_word, to_ayah, to_word, title, status, id AS topic FROM topics WHERE has_parts = 0
+  UNION ALL SELECT id, surah, from_ayah, 1, to_ayah, NULL, title, status, topic FROM parts;
 ''')
 for t in topics:
-    c.execute("INSERT INTO topics VALUES (?,?,?,?,?,?,?)", (t["id"], t["surah"], t["from"], t["to"], t["title"], t["status"], 1 if "parts" in t else 0))
+    c.execute("INSERT INTO topics VALUES (?,?,?,?,?,?,?,?,?)", (t["id"], t["surah"], t["from"], t["from_word"], t["to"], t["to_word"], t["title"], t["status"], 1 if "parts" in t else 0))
     for p in t.get("parts", []):
         c.execute("INSERT INTO parts VALUES (?,?,?,?,?,?,?,?,?)", (p["id"], t["id"], p["surah"], p["from"], p["to"], p["title"], p["status"], p["page_from"], p["page_to"]))
 for s, l in uncovered.items():

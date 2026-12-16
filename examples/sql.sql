@@ -6,10 +6,13 @@ FROM topics t LEFT JOIN parts p ON p.topic = t.id AND 255 BETWEEN p.from_ayah AN
 WHERE t.surah = 2 AND 255 BETWEEN t.from_ayah AND t.to_ayah;
 
 -- 2. All topics of Yusuf at the finest level, in order
-SELECT from_ayah, to_ayah, title, status FROM finest WHERE surah = 12 ORDER BY from_ayah;
+SELECT from_ayah, from_word, to_ayah, to_word, title, status FROM finest WHERE surah = 12 ORDER BY from_ayah;
 
 -- 3. Titles still awaiting review, per surah
 SELECT surah, COUNT(*) AS proposed FROM finest WHERE status = 'proposed' GROUP BY surah ORDER BY surah;
 
 -- 4. The longest topics (in ayat)
 SELECT id, title, to_ayah - from_ayah + 1 AS ayat FROM topics ORDER BY ayat DESC LIMIT 10;
+
+-- 5. Topics that start inside an ayah (from_word > 1), and where the one before them ends
+SELECT id, title, from_word FROM topics WHERE from_word > 1 ORDER BY surah, from_ayah;

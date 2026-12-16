@@ -47,7 +47,11 @@ const c = DB.counts;
 $("count").textContent = `الإصدار ${DB.version} · ${ar(c.topics)} موضوعًا، قُسّم ${ar(c.split_topics)} منها إلى ${ar(c.parts)} جزءًا · عناوين أصلية ${ar(c.original_titles)}، ومقترحة ${ar(c.proposed_titles)}`;
 const tag = (st) => st === "original" ? '<span class="tag o">أصلي</span>' : st === "proposed" ? '<span class="tag p">مقترح</span>' : "";
 const esc = (s) => s.replace(/[&<>]/g, (x) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[x]);
-const range = (x) => x.from === x.to ? `الآية ${ar(x.from)}` : `الآيات ${ar(x.from)}–${ar(x.to)}`;
+const end = (a, w) => w ? `${ar(a)} (إلى الكلمة ${ar(w)})` : ar(a);
+const range = (x) => {
+  const fw = x.from_word > 1 ? ` (من «${x.starts_with || "الكلمة " + ar(x.from_word)}»)` : "";
+  return x.from === x.to && !fw && !x.to_word ? `الآية ${ar(x.from)}` : `الآيات ${ar(x.from)}${fw}–${end(x.to, x.to_word)}`;
+};
 function draw() {
   const q = $("q").value.trim(), s = +$("s").value, st = $("st").value;
   const m = q.match(/^(\d+)\s*[:：]\s*(\d+)$/);
