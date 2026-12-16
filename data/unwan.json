@@ -15,12 +15,12 @@
   "skipped": "صفوف في الملف الأصلي لم تُستعمل، وسبب ذلك"
  },
  "counts": {
-  "topics": 963,
+  "topics": 962,
   "parts": 196,
   "split_topics": 51,
-  "finest": 1108,
+  "finest": 1107,
   "original_titles": 9,
-  "proposed_titles": 1150
+  "proposed_titles": 1149
  },
  "topics": [
   {
@@ -8638,19 +8638,11 @@
    "status": "proposed"
   },
   {
-   "id": "68:34-41",
+   "id": "68:34-43",
    "surah": 68,
    "from": 34,
-   "to": 41,
-   "title": "جزاء المتقين وإبطال التسوية بين المسلمين والمجرمين",
-   "status": "proposed"
-  },
-  {
-   "id": "68:42-43",
-   "surah": 68,
-   "from": 42,
    "to": 43,
-   "title": "يوم يكشف عن ساق وعجز المجرمين عن السجود",
+   "title": "جزاء المتقين وإبطال التسوية بين المسلمين والمجرمين",
    "status": "proposed"
   },
   {

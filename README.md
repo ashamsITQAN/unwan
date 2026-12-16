@@ -20,7 +20,6 @@
 | الطبقة | العدد | المصدر | الحالة `status` |
 |---|---|---|---|
 | **التقسيم** (من أين يبدأ كل موضوع وأين ينتهي) | ٩٦٢ موضوعًا | رسالة د. منى السويلمي «الموضوعات القرآنية» (`source/topics.csv`) | — |
-| **بداية مضافة** (القلم ٤٢) | ١ | مراجعة المعدّ على ملحق الرسالة «التراكيب الواقعة في بداية الموضوعات القرآنية»، ١٦ ديسمبر ٢٠٢٦ (`source/topic-splits.csv`) | — |
 | **عناوين أصلية** | ٩ (كلها في سورة يوسف) | الملف الأصلي نفسه | `original` |
 | **عناوين مقترحة** للموضوعات | ٩٥٣ | اقترحها الذكاء الاصطناعي (Claude) عند بناء تطبيق [مبين](https://mobin.app) في نوفمبر ٢٠٢٦ (`source/topic-titles.csv`) | `proposed` |
 | **تقسيم الموضوعات الطويلة** وعناوين أجزائها | ٥١ موضوعًا قُسّمت إلى ١٩٦ جزءًا | اقتُرح آليًّا كذلك (`source/topic-subdivisions.csv`) | `proposed` |
@@ -31,8 +30,8 @@
 
 ## الأرقام
 
-- **٩٦٣** موضوعًا في **١١٤** سورة.
-- **٥١** موضوعًا طويلًا قُسّم إلى **١٩٦** جزءًا، فصار التقسيم في أدق مستوياته **١١٠٨** مقاطع.
+- **٩٦٢** موضوعًا في **١١٤** سورة.
+- **٥١** موضوعًا طويلًا قُسّم إلى **١٩٦** جزءًا، فصار التقسيم في أدق مستوياته **١١٠٧** مقاطع.
 - **٩** عناوين أصلية، و**١١٤٩** عنوانًا مقترحًا (للموضوعات ولأجزائها).
 - آيات لا يقع عليها موضوع: الآية الأولى في ١٨ سورة (الفاتحة، وسور تبدأ بالحروف المقطعة)، والآيتان الأوليان من الشورى، و**النجم ١–١٠** (وكذلك هي في ملحق الرسالة). انظر [DATA-ISSUES.md](DATA-ISSUES.md).
 
@@ -57,7 +56,7 @@
   "name": "العنوان لموضوعات القرآن", "version": "1.2.0", "date": "2026-12-16",
   "note": "العناوين المعلَّمة «proposed» مقترحة آليًّا وتنتظر المراجعة العلمية…",
   "fields": { ... },            // شرح كل حقل
-  "counts": { "topics": 963, "parts": 196, "finest": 1108, ... },
+  "counts": { "topics": 962, "parts": 196, "finest": 1107, ... },
   "topics": [{
     "id": "2:49-66", "surah": 2, "from": 49, "to": 66,
     "title": "نعم الله على بني إسرائيل ومقابلتهم لها بالعصيان",
@@ -118,7 +117,7 @@ A thematic division of the whole Qur'an: every surah split into consecutive runs
 
 **Where the data comes from:**
 - the division itself (962 topics) and 9 titles (all in Surat Yusuf, `status: original`) come from the original file (`source/topics.csv`), after Dr. al-Suwailmi's thesis;
-- one added start (al-Qalam 42), from the author's review of the thesis appendix on 16 Dec 2026 (`source/topic-splits.csv`). Topics always start and end with whole ayat: where a subject begins inside an ayah, that ayah goes with the new topic;
+- topics always start and end with whole ayat: where a subject begins inside an ayah, that ayah goes with the new topic;
 - the other 953 topic titles, and the split of 51 long topics into 196 parts with their titles, were proposed by AI while building the [Mobin](https://mobin.app) app in November 2026 (`status: proposed`).
 
 The files in `source/` are kept exactly as received; everything in `data/` is built from them.
