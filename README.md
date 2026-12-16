@@ -19,8 +19,8 @@
 
 | الطبقة | العدد | المصدر | الحالة `status` |
 |---|---|---|---|
-| **التقسيم** (من أين يبدأ كل موضوع وأين ينتهي) | ٩٦٢ موضوعًا | رسالة د. منى السويلمي «الموضوعات القرآنية» (`source/topics.csv`) | — |
-| **عناوين أصلية** | ٩ (كلها في سورة يوسف) | الملف الأصلي نفسه | `original` |
+| **التقسيم** (من أين يبدأ كل موضوع وأين ينتهي) | ٩٦٢ موضوعًا | رسالة د. منى السويلمي «الموضوعات القرآنية» (`source/topics.csv`)، إلا تقسيم سورة يوسف فمن أحمد شمس | — |
+| **عناوين أصلية** | ٩ (كلها في سورة يوسف) | أحمد شمس، صاحب المشروع: كانت سورة يوسف موضوعًا واحدًا، فقسّمها حسب أحداث القصة ووضع لكل قسم عنوانه | `original` |
 | **عناوين مقترحة** للموضوعات | ٩٥٣ | اقترحها الذكاء الاصطناعي (Claude) عند بناء تطبيق [مبين](https://mobin.app) في نوفمبر ٢٠٢٦ (`source/topic-titles.csv`) | `proposed` |
 | **تقسيم الموضوعات الطويلة** وعناوين أجزائها | ٥١ موضوعًا قُسّمت إلى ١٩٦ جزءًا | اقتُرح آليًّا كذلك (`source/topic-subdivisions.csv`) | `proposed` |
 
@@ -114,7 +114,7 @@ A thematic division of the whole Qur'an: every surah split into consecutive runs
 > **Important:** most titles here were **proposed by AI** (Claude) and **await scholarly review**. Every title carries its `status`; show a `proposed` title as a proposal, not as an approved title.
 
 **Where the data comes from:**
-- the division itself (962 topics) and 9 titles (all in Surat Yusuf, `status: original`) come from the original file (`source/topics.csv`), after Dr. al-Suwailmi's thesis;
+- the division itself (962 topics) comes from the original file (`source/topics.csv`), after Dr. al-Suwailmi's thesis; Surat Yusuf, a single topic there, was divided by Ahmad Shams by the events of the story, and he wrote its 9 titles (`status: original`) — the idea that every topic should have a title began there;
 - the other 953 topic titles, and the split of 51 long topics into 196 parts with their titles, were proposed by AI while building the [Mobin](https://mobin.app) app in November 2026 (`status: proposed`).
 
 The files in `source/` are kept exactly as received; everything in `data/` is built from them.
