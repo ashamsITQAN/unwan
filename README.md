@@ -24,8 +24,6 @@
 | **عناوين مقترحة** للموضوعات | ٩٥٣ | اقترحها الذكاء الاصطناعي (Claude) عند بناء تطبيق [مبين](https://mobin.app) في نوفمبر ٢٠٢٦ (`source/topic-titles.csv`) | `proposed` |
 | **تقسيم الموضوعات الطويلة** وعناوين أجزائها | ٥١ موضوعًا قُسّمت إلى ١٩٦ جزءًا | اقتُرح آليًّا كذلك (`source/topic-subdivisions.csv`) | `proposed` |
 
-كل موضوع يبدأ بأول آية وينتهي بآخر آية: لا يبدأ موضوع من وسط آية. فإن بدأ المعنى الجديد في أثناء آية، عُدّت الآية كلها من الموضوع الجديد.
-
 الملفات في `source/` محفوظة كما وصلت، ولا يُصحَّح فيها شيء. وكل ملفات `data/` تُبنى منها.
 
 ## الأرقام
@@ -117,7 +115,6 @@ A thematic division of the whole Qur'an: every surah split into consecutive runs
 
 **Where the data comes from:**
 - the division itself (962 topics) and 9 titles (all in Surat Yusuf, `status: original`) come from the original file (`source/topics.csv`), after Dr. al-Suwailmi's thesis;
-- topics always start and end with whole ayat: where a subject begins inside an ayah, that ayah goes with the new topic;
 - the other 953 topic titles, and the split of 51 long topics into 196 parts with their titles, were proposed by AI while building the [Mobin](https://mobin.app) app in November 2026 (`status: proposed`).
 
 The files in `source/` are kept exactly as received; everything in `data/` is built from them.
