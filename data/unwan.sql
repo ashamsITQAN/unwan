@@ -287,7 +287,7 @@ INSERT INTO "topics" VALUES('3:159-179',3,159,179,'لين النبي ومشاو�
 INSERT INTO "topics" VALUES('3:180-184',3,180,184,'وعيد البخلاء وأقوال اليهود وتسلية النبي','proposed',0);
 INSERT INTO "topics" VALUES('3:185-189',3,185,189,'كل نفس ذائقة الموت والابتلاء وميثاق أهل الكتاب','proposed',0);
 INSERT INTO "topics" VALUES('3:190-195',3,190,195,'تفكر أولي الألباب في الخلق ودعاؤهم واستجابة الله لهم','proposed',0);
-INSERT INTO "topics" VALUES('3:196-200',3,196,200,'عدم الاغترار بحال الكافرين وجزاء المتقين والوصية بالصبر والمرابطة','proposed',0);
+INSERT INTO "topics" VALUES('3:196-200',3,196,200,'عدم الاغترار بحال الكافرين وجزاء المتقين ومؤمني أهل الكتاب والوصية بالصبر والمرابطة','proposed',0);
 INSERT INTO "topics" VALUES('4:1-6',4,1,6,'تقوى الله وحقوق اليتامى وأحكام النكاح والمهور','proposed',0);
 INSERT INTO "topics" VALUES('4:7-14',4,7,14,'أحكام المواريث وحدود الله فيها','proposed',0);
 INSERT INTO "topics" VALUES('4:15-18',4,15,18,'حد الفاحشة وشروط التوبة المقبولة','proposed',0);
@@ -1107,7 +1107,7 @@ INSERT INTO "topics" VALUES('86:5-10',86,5,10,'خلق الإنسان وقدرة 
 INSERT INTO "topics" VALUES('86:11-14',86,11,14,'القرآن قول فصل','proposed',0);
 INSERT INTO "topics" VALUES('86:15-17',86,15,17,'كيد الكافرين وإمهالهم','proposed',0);
 INSERT INTO "topics" VALUES('87:1-5',87,1,5,'تسبيح الله الأعلى ودلائل قدرته','proposed',0);
-INSERT INTO "topics" VALUES('87:6-13',87,6,13,'إقراء النبي القرآن والتذكير به','proposed',0);
+INSERT INTO "topics" VALUES('87:6-13',87,6,13,'إقراء النبي القرآن والتذكير به ومن ينتفع بالذكرى ومن يعرض عنها','proposed',0);
 INSERT INTO "topics" VALUES('87:14-15',87,14,15,'فلاح من تزكى','proposed',0);
 INSERT INTO "topics" VALUES('87:16-19',87,16,19,'إيثار الدنيا والآخرة خير وأبقى','proposed',0);
 INSERT INTO "topics" VALUES('88:1-7',88,1,7,'الغاشية ووجوه الأشقياء','proposed',0);
