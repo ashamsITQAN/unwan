@@ -21,10 +21,11 @@
 |---|---|---|---|
 | **التقسيم** (من أين يبدأ كل موضوع وأين ينتهي) | ٩٦٢ موضوعًا | رسالة د. منى السويلمي «الموضوعات القرآنية» (`source/topics.csv`) | — |
 | **بداية مضافة** (القلم ٤٢) | ١ | مراجعة المعدّ على ملحق الرسالة «التراكيب الواقعة في بداية الموضوعات القرآنية»، ١٦ ديسمبر ٢٠٢٦ (`source/topic-splits.csv`) | — |
-| **بدايات من وسط الآية** | ١٥ موضعًا | مراجعة المعدّ، ١٦ ديسمبر ٢٠٢٦ (`source/word-boundaries.csv`) | — |
 | **عناوين أصلية** | ٩ (كلها في سورة يوسف) | الملف الأصلي نفسه | `original` |
 | **عناوين مقترحة** للموضوعات | ٩٥٣ | اقترحها الذكاء الاصطناعي (Claude) عند بناء تطبيق [مبين](https://mobin.app) في نوفمبر ٢٠٢٦ (`source/topic-titles.csv`) | `proposed` |
 | **تقسيم الموضوعات الطويلة** وعناوين أجزائها | ٥١ موضوعًا قُسّمت إلى ١٩٦ جزءًا | اقتُرح آليًّا كذلك (`source/topic-subdivisions.csv`) | `proposed` |
+
+كل موضوع يبدأ بأول آية وينتهي بآخر آية: لا يبدأ موضوع من وسط آية. فإن بدأ المعنى الجديد في أثناء آية، عُدّت الآية كلها من الموضوع الجديد.
 
 الملفات في `source/` محفوظة كما وصلت، ولا يُصحَّح فيها شيء. وكل ملفات `data/` تُبنى منها.
 
@@ -33,7 +34,6 @@
 - **٩٦٣** موضوعًا في **١١٤** سورة.
 - **٥١** موضوعًا طويلًا قُسّم إلى **١٩٦** جزءًا، فصار التقسيم في أدق مستوياته **١١٠٨** مقاطع.
 - **٩** عناوين أصلية، و**١١٤٩** عنوانًا مقترحًا (للموضوعات ولأجزائها).
-- **١٥** موضوعًا يبدأ من وسط آية، مثل البقرة ٢٠٠ من «فَمِنَ النَّاسِ مَن يَقُولُ»: فأول الآية يُختم به الموضوع السابق، وبقيتها أول الموضوع التالي. فهذه الآية في موضوعين.
 - آيات لا يقع عليها موضوع: الآية الأولى في ١٨ سورة (الفاتحة، وسور تبدأ بالحروف المقطعة)، والآيتان الأوليان من الشورى، و**النجم ١–١٠** (وكذلك هي في ملحق الرسالة). انظر [DATA-ISSUES.md](DATA-ISSUES.md).
 
 ## الملفات
@@ -41,35 +41,31 @@
 | الملف | ما فيه |
 |---|---|
 | `data/unwan.json` | البيانات كاملة: الموضوعات وأجزاؤها وحالة كل عنوان، والحقول مشروحة داخلها في `fields` |
-| `data/unwan-compact.json` | أدق مستوى فقط، لكل سورة قائمة `[أول آية، آخر آية، العنوان، مقترح ١ أو ٠، كلمة البداية، كلمة النهاية (٠ = آخر الآية)]`. أول أربعة عناصر هي الصيغة التي يقرؤها تطبيق مبين |
+| `data/unwan-compact.json` | أدق مستوى فقط، لكل سورة قائمة `[أول آية، آخر آية، العنوان، مقترح ١ أو ٠]`، وهي الصيغة التي يقرؤها تطبيق مبين |
 | `data/unwan.csv` | سطر لكل موضوع ولكل جزء، و`level` ‏١ للموضوع و٢ للجزء |
 | `data/unwan.sqlite` | البيانات نفسها في SQLite، بجداول مترابطة |
 | `data/unwan.sql` | البيانات نفسها أوامر SQL، لأي محرك قواعد بيانات |
 | `version.json` | رقم الإصدار وتاريخه، وبصمة SHA-256 لكل ملف |
 | `viewer.html` | صفحة لتصفّح البيانات والبحث فيها، تُفتح في أي متصفح |
 
-**المدى** شامل للطرفين: الموضوع `2:8-20` يبدأ بالآية ٨ من البقرة وينتهي بالآية ٢٠. وإذا بدأ الموضوع أو انتهى داخل آية ذُكرت الكلمة: `2:196-200:10` ينتهي بالكلمة العاشرة من الآية ٢٠٠، و`2:200:11-202` يبدأ بالكلمة الحادية عشرة منها. والترقيم ترقيم المصحف الكوفي (٦٢٣٦ آية)، والكلمات بترقيم quran.com بلا علامات الوقف. والصفحات في الأجزاء صفحات مصحف المدينة.
-
-**تنبيه للمطوّر:** الآية التي يبدأ موضوع من وسطها تقع في موضوعين. فإذا بحثت عن موضوع آية فخذ كل ما يقع عليها، لا الأول وحده.
+**المدى** شامل للطرفين: الموضوع `2:8-20` يبدأ بالآية ٨ من البقرة وينتهي بالآية ٢٠. والترقيم ترقيم المصحف الكوفي (٦٢٣٦ آية). والصفحات في الأجزاء صفحات مصحف المدينة.
 
 ### `unwan.json`
 
 ```jsonc
 {
-  "name": "العنوان لموضوعات القرآن", "version": "1.0.0", "date": "2026-12-16",
+  "name": "العنوان لموضوعات القرآن", "version": "1.2.0", "date": "2026-12-16",
   "note": "العناوين المعلَّمة «proposed» مقترحة آليًّا وتنتظر المراجعة العلمية…",
   "fields": { ... },            // شرح كل حقل
-  "counts": { "topics": 962, "parts": 196, "finest": 1107, ... },
+  "counts": { "topics": 963, "parts": 196, "finest": 1108, ... },
   "topics": [{
-    "id": "2:49-66", "surah": 2, "from": 49, "from_word": 1, "to": 66, "to_word": null,   // to_word null: إلى آخر الآية
+    "id": "2:49-66", "surah": 2, "from": 49, "to": 66,
     "title": "نعم الله على بني إسرائيل ومقابلتهم لها بالعصيان",
     "status": "proposed",       // original | proposed | untitled
     "parts": [                  // في الموضوعات الطويلة وحدها
-      { "id": "2:49-53", "surah": 2, "from": 49, "from_word": 1, "to": 53, "to_word": null, "title": "…", "status": "proposed", "page_from": 8, "page_to": 8 }, ...
+      { "id": "2:49-53", "surah": 2, "from": 49, "to": 53, "title": "…", "status": "proposed", "page_from": 8, "page_to": 8 }, ...
     ]
-  },
-  { "id": "2:200:11-202", "surah": 2, "from": 200, "from_word": 11, "to": 202, "to_word": null,
-    "starts_with": "فَمِنَ النَّاسِ مَن", "title": "أصناف الناس في الدعاء", "status": "proposed" }, ...],
+  }, ...],
   "uncovered": { "53": [1, 2, ...] },   // آيات لا يقع عليها موضوع في الملف الأصلي
   "skipped": [ ... ]                    // صفوف في الملف الأصلي لم تُستعمل، وسببها
 }
@@ -78,7 +74,7 @@
 ### `unwan.sqlite`
 
 ```
-topics(id, surah, from_ayah, from_word, to_ayah, to_word, title, status, has_parts)   -- to_word NULL: إلى آخر الآية
+topics(id, surah, from_ayah, to_ayah, title, status, has_parts)
 parts(id, topic, surah, from_ayah, to_ayah, title, status, page_from, page_to)
 uncovered(surah, ayah)
 finest            -- عرض (view): أجزاء الموضوع إن قُسّم، وإلا الموضوع نفسه
@@ -100,7 +96,7 @@ https://raw.githubusercontent.com/ashamsITQAN/unwan/main/data/unwan.json
 
 ## المراجعة وإعادة البناء
 
-العنوان الذي يُراجَع ويُعتمد يُغيَّر في `source/topic-titles.csv` (أو `source/topic-subdivisions.csv` للأجزاء). والموضوع الذي يبدأ من وسط آية يُضاف سطرًا في `source/word-boundaries.csv` (السورة، والآية، ورقم الكلمة). ثم:
+العنوان الذي يُراجَع ويُعتمد يُغيَّر في `source/topic-titles.csv` (أو `source/topic-subdivisions.csv` للأجزاء). والبداية المضافة تُكتب سطرًا في `source/topic-splits.csv`. ثم:
 
 ```
 python -I scripts/build.py <الإصدار> <التاريخ>
@@ -122,7 +118,7 @@ A thematic division of the whole Qur'an: every surah split into consecutive runs
 
 **Where the data comes from:**
 - the division itself (962 topics) and 9 titles (all in Surat Yusuf, `status: original`) come from the original file (`source/topics.csv`), after Dr. al-Suwailmi's thesis;
-- 15 topics start inside an ayah, set by the author's review on 16 Dec 2026 (`source/word-boundaries.csv`). Such an ayah belongs to two topics; ids then carry the word, e.g. `2:196-200:10` and `2:200:11-202`;
+- one added start (al-Qalam 42), from the author's review of the thesis appendix on 16 Dec 2026 (`source/topic-splits.csv`). Topics always start and end with whole ayat: where a subject begins inside an ayah, that ayah goes with the new topic;
 - the other 953 topic titles, and the split of 51 long topics into 196 parts with their titles, were proposed by AI while building the [Mobin](https://mobin.app) app in November 2026 (`status: proposed`).
 
 The files in `source/` are kept exactly as received; everything in `data/` is built from them.
