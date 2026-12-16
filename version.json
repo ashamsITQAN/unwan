@@ -1,0 +1,32 @@
+{
+ "version": "1.0.0",
+ "date": "2026-12-16",
+ "topics": 962,
+ "parts": 196,
+ "split_topics": 51,
+ "finest": 1107,
+ "original_titles": 9,
+ "proposed_titles": 1149,
+ "files": {
+  "unwan.json": {
+   "sha256": "d65e99745f2db603739124998938f600a53fed90c3c841ffac8a907fa967dfd5",
+   "bytes": 218978
+  },
+  "unwan-compact.json": {
+   "sha256": "f1809122875d146fba2d1684d3770cc3ff45450dec9056070c83ccf321f3d605",
+   "bytes": 84106
+  },
+  "unwan.csv": {
+   "sha256": "d06c189a3856e41946fcba1dfea7d9a9b4caa834b1f210ac573ce478e5e8c507",
+   "bytes": 114335
+  },
+  "unwan.sqlite": {
+   "sha256": "aa27b2a6dac23fa131f49dfdc990d42bccab38bfd735bc9152b4c1137528cd91",
+   "bytes": 180224
+  },
+  "unwan.sql": {
+   "sha256": "b82f9d80ed54dd879c457d5a206ff19348a3435dc86f0c3c274b66b560aee4cb",
+   "bytes": 153595
+  }
+ }
+}

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>العنوان لموضوعات القرآن</title>
+<style>
+:root{--bg:#fbfaf7;--fg:#1d1d1b;--muted:#66625a;--line:#e4e0d6;--card:#fff;--acc:#2f6f5e;--warn:#8a5a00;--warnbg:#fff6e0}
+@media (prefers-color-scheme:dark){:root{--bg:#161614;--fg:#ecebe6;--muted:#a7a397;--line:#34332e;--card:#1f1f1c;--acc:#7cc4ae;--warn:#f0c46a;--warnbg:#2d2614}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.7 system-ui,"Segoe UI",Tahoma,sans-serif}
+header{padding:20px 16px 8px;max-width:920px;margin:auto}
+h1{margin:0 0 4px;font-size:24px}
+.note{background:var(--warnbg);color:var(--warn);border-radius:8px;padding:8px 12px;margin:10px 0;font-size:14px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;max-width:920px;margin:auto;padding:8px 16px;position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line)}
+input,select{font:inherit;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg)}
+input{flex:1;min-width:180px}
+main{max-width:920px;margin:auto;padding:8px 16px 40px}
+h2{font-size:18px;margin:22px 0 6px;color:var(--acc)}
+.t{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:6px 0}
+.t .r{color:var(--muted);font-size:13px}
+.t ol{margin:6px 0 0;padding-inline-start:22px;list-style:arabic-indic}
+.tag{font-size:12px;border:1px solid currentColor;border-radius:99px;padding:0 8px;margin-inline-start:6px;white-space:nowrap}
+.tag.p{color:var(--warn)}.tag.o{color:var(--acc)}
+.count{color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<header>
+  <h1>العنوان لموضوعات القرآن</h1>
+  <div class="count" id="count"></div>
+  <div class="note">العناوين التي عليها «مقترح» اقترحها الحاسوب آليًّا وتنتظر المراجعة العلمية. و«أصلي» عنوان جاء في الملف الأصلي.</div>
+</header>
+<div class="bar">
+  <input id="q" type="search" placeholder="ابحث في العناوين، أو اكتب رقم آية مثل 2:255" aria-label="بحث">
+  <select id="s" aria-label="السورة"><option value="">كل السور</option></select>
+  <select id="st" aria-label="حالة العنوان"><option value="">كل العناوين</option><option value="original">الأصلية فقط</option><option value="proposed">المقترحة فقط</option></select>
+</div>
+<main id="out"></main>
+<script>
+const DB = /*DATA*/null;
+const NAMES = "الفاتحة البقرة آل_عمران النساء المائدة الأنعام الأعراف الأنفال التوبة يونس هود يوسف الرعد إبراهيم الحجر النحل الإسراء الكهف مريم طه الأنبياء الحج المؤمنون النور الفرقان الشعراء النمل القصص العنكبوت الروم لقمان السجدة الأحزاب سبأ فاطر يس الصافات ص الزمر غافر فصلت الشورى الزخرف الدخان الجاثية الأحقاف محمد الفتح الحجرات ق الذاريات الطور النجم القمر الرحمن الواقعة الحديد المجادلة الحشر الممتحنة الصف الجمعة المنافقون التغابن الطلاق التحريم الملك القلم الحاقة المعارج نوح الجن المزمل المدثر القيامة الإنسان المرسلات النبأ النازعات عبس التكوير الانفطار المطففين الانشقاق البروج الطارق الأعلى الغاشية الفجر البلد الشمس الليل الضحى الشرح التين العلق القدر البينة الزلزلة العاديات القارعة التكاثر العصر الهمزة الفيل قريش الماعون الكوثر الكافرون النصر المسد الإخلاص الفلق الناس".split(" ").map((n) => n.replace("_", " "));
+const ar = (n) => String(n).replace(/\d/g, (d) => "٠١٢٣٤٥٦٧٨٩"[d]);
+const $ = (id) => document.getElementById(id);
+NAMES.forEach((n, i) => $("s").append(new Option(`${ar(i + 1)}. ${n}`, i + 1)));
+const c = DB.counts;
+$("count").textContent = `الإصدار ${DB.version} · ${ar(c.topics)} موضوعًا، قُسّم ${ar(c.split_topics)} منها إلى ${ar(c.parts)} جزءًا · عناوين أصلية ${ar(c.original_titles)}، ومقترحة ${ar(c.proposed_titles)}`;
+const tag = (st) => st === "original" ? '<span class="tag o">أصلي</span>' : st === "proposed" ? '<span class="tag p">مقترح</span>' : "";
+const esc = (s) => s.replace(/[&<>]/g, (x) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[x]);
+const range = (x) => x.from === x.to ? `الآية ${ar(x.from)}` : `الآيات ${ar(x.from)}–${ar(x.to)}`;
+function draw() {
+  const q = $("q").value.trim(), s = +$("s").value, st = $("st").value;
+  const m = q.match(/^(\d+)\s*[:：]\s*(\d+)$/);
+  let html = "", last = 0, n = 0;
+  for (const t of DB.topics) {
+    if (s && t.surah !== s) continue;
+    const all = [t, ...(t.parts || [])];
+    if (m && !(t.surah === +m[1] && +m[2] >= t.from && +m[2] <= t.to)) continue;
+    if (!m && q && !all.some((x) => x.title.includes(q))) continue;
+    if (st && !all.some((x) => x.status === st)) continue;
+    if (t.surah !== last) { html += `<h2>${ar(t.surah)}. سورة ${NAMES[t.surah - 1]}</h2>`; last = t.surah; }
+    n++;
+    html += `<div class="t"><b>${esc(t.title || "بلا عنوان")}</b>${tag(t.status)} <span class="r">${range(t)}</span>`;
+    if (t.parts) html += "<ol>" + t.parts.map((p) => `<li>${esc(p.title)}${tag(p.status)} <span class="r">${range(p)} · ص ${ar(p.page_from)}${p.page_to !== p.page_from ? "–" + ar(p.page_to) : ""}</span></li>`).join("") + "</ol>";
+    html += "</div>";
+  }
+  $("out").innerHTML = html || "<p>لا نتائج.</p>";
+}
+["q", "s", "st"].forEach((id) => $(id).addEventListener("input", draw));
+draw();
+</script>
+</body>
+</html>
